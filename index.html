@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Live production monitor for the São Tomé &amp; Cabo Verde investor film, v26.">
+<meta property="og:title" content="Alpha · São Tomé &amp; Cabo Verde investor film · v26 production monitor">
+<meta property="og:description" content="Follow v26 as it is built: chapters, drone → vision pairs, stills, music and progress.">
+<meta property="og:image" content="https://stpcvmontage.github.io/img/og.jpg">
+<meta property="og:url" content="https://stpcvmontage.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<title>Alpha · STP & CV investor film: production monitor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root{color-scheme:light;--font-anthropic-sans:Inter,system-ui,sans-serif;--font-anthropic-serif:"Source Serif 4",Georgia,serif;--color-fg:#141413;--color-fg-muted:#6b6a66;--color-bg:#ffffff;--color-panel:#ffffff;--color-border-line:#e6e4de;--color-ok:#1f8a4c;--color-warn:#d97706;
+--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:24px;--cds-gap-xs:6px;--cds-gap-sm:10px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-gap-xl:40px;--cds-pad-md:16px;--cds-pad-lg:22px;--cds-radius:8px;--cds-font-weight-medium:500;--cds-ease-out:ease-out}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--color-fg);font:15px/1.55 var(--font-anthropic-sans);overflow-x:clip}
+.fvwrap{max-width:1140px;margin:0 auto;padding:36px 22px 60px}
+@media(max-width:600px){.fvwrap{padding:22px 14px 40px}}
+.fv .card{box-shadow:0 1px 2px rgba(0,0,0,.03)}
+</style>
+<script>
+window.dash={calcs:{},draws:{},calc(id,o){this.calcs[id]=o},draw(n,f){this.draws[n]=f},setLink(){},onData(f){f()},
+data(id){if(id==='items')return{status:'ok',data:ITEMS};const c=this.calcs[id];if(!c)return{status:'missing',data:null};return{status:'ok',data:c.fn(...c.inputs.map(i=>this.data(i).data))}}};
+const ITEMS=[{"id": "p1", "section": "Planning", "ref": "Dec 21", "title": "CEO's v26 second-by-second brief received", "note": "Brief, acceptance checklist and feedback history received", "status": "Done", "order": 1, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "p2", "section": "Planning", "ref": "Report 1", "title": "Pacing review of v25", "note": "82 shots averaging 1.8s; equal time per project recommended", "status": "Done", "order": 2, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "p3", "section": "Planning", "ref": "Report 2", "title": "Drone vs render review", "note": "Drone shots and renders not paired by view; fix agreed", "status": "Done", "order": 3, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "p4", "section": "Planning", "ref": "Report 3", "title": "Brief mapped against existing assets", "note": "26 of 28 segments covered by existing footage and renders", "status": "Done", "order": 4, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "p9", "section": "Planning", "ref": "Done", "title": "Silent v26 draft assembled from existing shots", "note": "Silent 2:03 draft from existing shots; working draft, not approved", "status": "Done", "order": 4.5, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "pa", "section": "Planning", "ref": "Step 1", "title": "Approve the existing shots already placed in each chapter", "note": "Existing animated shots approved", "status": "Done", "order": 5.5, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "p6", "section": "Planning", "ref": "Step 2", "title": "Monte Café: 4 matched renders (wide campus, campus with the arched shed, manor house, warehouse)", "note": "Stills made and placed (picks 1B, 2B, 3B, 4A); swap any on request", "status": "Done", "order": 6, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "p7", "section": "Planning", "ref": "Step 3", "title": "São Tomé: 2 matched renders (wide bay, headland)", "note": "Wide bay and headland stills placed; both await animation", "status": "Done", "order": 6.2, "shots_json": "[]", "ts": "2026-12-21T23:35:00+01:00"}, {"id": "pb", "section": "Planning", "ref": "Step 4", "title": "Palha Carga: coastline render and a new hero aerial of the district", "note": "", "status": "To do", "order": 6.4, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "pc", "section": "Planning", "ref": "Step 5", "title": "Baía das Gatas: bay and lagoon renders, plus a kitesurfing shot", "note": "", "status": "To do", "order": 6.6, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "p8", "section": "Planning", "ref": "Step 6", "title": "Animate the approved renders (Kling 3.0 Pro, 1080p)", "note": "", "status": "To do", "order": 6.8, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "pd", "section": "Planning", "ref": "Step 8", "title": "Cut each chapter as its own film with its music", "note": "Monte Café, São Tomé, Palha Carga and Baía das Gatas each play on their own", "status": "To do", "order": 7, "shots_json": "[]", "ts": "2026-12-21T23:30:00+01:00"}, {"id": "p5", "section": "Planning", "ref": "Step 7", "title": "Music: one original track per chapter, in the style Bradford set", "note": "Acoustic, tropical Afro-house, Cape Verdean Afro-house, high-energy Afro-house", "status": "To do", "order": 6.9, "shots_json": "[]", "ts": "2026-12-21T23:30:00+01:00"}, {"id": "pe", "section": "Planning", "ref": "Step 9", "title": "Join the four chapter films into v26, final 18-point check, send to Bradford", "note": "", "status": "To do", "order": 7.4, "shots_json": "[]", "ts": "2026-12-21T23:30:00+01:00"}, {"id": "in1", "section": "Intro", "ref": "00:00–00:09", "title": "Alpha logo, then the map: Africa → Cabo Verde → São Tomé", "note": "Approved: kept from v25 exactly as submitted (9.1s). The film runs 2:09 so every chapter keeps its full 30 seconds.", "status": "Done", "order": 9, "shots_json": "[{\"img\": \"img/c000.jpg\", \"label\": \"Alpha logo\", \"kind\": \"shot\", \"dur\": 3.27, \"at\": 0}, {\"img\": \"img/map.jpg\", \"label\": \"Map: Africa → Cabo Verde → São Tomé\", \"kind\": \"shot\", \"dur\": 5.83, \"at\": 3.27}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "mc1", "section": "Monte Café", "ref": "00:03–00:07", "title": "Drone footage establishing the plantation", "note": "Title, then the wide campus drone and the same view restored. Matched still ready from the exact drone angle; animation pending.", "status": "In progress", "order": 10, "shots_json": "[{\"img\": \"img/c001.jpg\", \"label\": \"Monte Café title\", \"kind\": \"title\", \"dur\": 1.4, \"at\": 9.1}, {\"img\": \"img/mc_drone_1.jpg\", \"label\": \"Wide campus below the mesa\", \"kind\": \"drone\", \"dur\": 1.325, \"at\": 10.5}, {\"img\": \"img/mc_still_1B.jpg\", \"label\": \"Wide campus, restored\", \"kind\": \"still\", \"dur\": 1.325, \"at\": 11.82}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "mc2", "section": "Monte Café", "ref": "00:07–00:11", "title": "Matched animation revealing the restored plantation", "note": "Campus drone and the same view restored. Matched still ready from the exact drone angle; animation pending.", "status": "In progress", "order": 11, "shots_json": "[{\"img\": \"img/mc_drone_2.jpg\", \"label\": \"Campus and the arched shed\", \"kind\": \"drone\", \"dur\": 1.325, \"at\": 13.15}, {\"img\": \"img/mc_still_2B.jpg\", \"label\": \"Campus, restored\", \"kind\": \"still\", \"dur\": 1.325, \"at\": 14.47}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "mc3", "section": "Monte Café", "ref": "00:11–00:15", "title": "Historic buildings followed by their restoration", "note": "Manor house and warehouse: drone, then the same views restored. Matched still ready from the exact drone angle; animation pending.", "status": "In progress", "order": 12, "shots_json": "[{\"img\": \"img/mc_drone_3.jpg\", \"label\": \"Historic manor house\", \"kind\": \"drone\", \"dur\": 1.325, \"at\": 15.8}, {\"img\": \"img/mc_still_3B.jpg\", \"label\": \"Manor house, restored\", \"kind\": \"still\", \"dur\": 1.325, \"at\": 17.12}, {\"img\": \"img/mc_drone_4.jpg\", \"label\": \"Three-storey warehouse\", \"kind\": \"drone\", \"dur\": 1.325, \"at\": 18.45}, {\"img\": \"img/mc_still_4A.jpg\", \"label\": \"Warehouse, restored\", \"kind\": \"still\", \"dur\": 1.325, \"at\": 19.77}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "mc4", "section": "Monte Café", "ref": "00:15–00:19", "title": "Ground-level movement through restored streets and courtyards", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 13, "shots_json": "[{\"img\": \"img/c008.jpg\", \"label\": \"Garden walk\", \"kind\": \"shot\", \"dur\": 1.4, \"at\": 21.1}, {\"img\": \"img/c009.jpg\", \"label\": \"Courtyard steps\", \"kind\": \"shot\", \"dur\": 1.4, \"at\": 22.5}, {\"img\": \"img/c010.jpg\", \"label\": \"Courtyard dining\", \"kind\": \"shot\", \"dur\": 1.2, \"at\": 23.9}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "mc5", "section": "Monte Café", "ref": "00:19–00:24", "title": "People drinking coffee, dining and enjoying the plantation", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 14, "shots_json": "[{\"img\": \"img/c011.jpg\", \"label\": \"Coffee welcome\", \"kind\": \"shot\", \"dur\": 1.87, \"at\": 25.1}, {\"img\": \"img/c012.jpg\", \"label\": \"Coffee picking\", \"kind\": \"shot\", \"dur\": 1.7, \"at\": 26.97}, {\"img\": \"img/c013.jpg\", \"label\": \"Terrace drinks\", \"kind\": \"shot\", \"dur\": 1.43, \"at\": 28.67}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "mc6", "section": "Monte Café", "ref": "00:24–00:28", "title": "Boutique hospitality and rainforest experiences", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 15, "shots_json": "[{\"img\": \"img/c014.jpg\", \"label\": \"Spa\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 30.1}, {\"img\": \"img/c015.jpg\", \"label\": \"Rainforest horse ride\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 31.4}, {\"img\": \"img/c016.jpg\", \"label\": \"Pool\", \"kind\": \"shot\", \"dur\": 1.4, \"at\": 32.7}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "mc7", "section": "Monte Café", "ref": "00:28–00:33", "title": "Hero aerial of the completed development", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 16, "shots_json": "[{\"img\": \"img/c004.jpg\", \"label\": \"Vision aerial\", \"kind\": \"shot\", \"dur\": 2.9, \"at\": 34.1}, {\"img\": \"img/c019.jpg\", \"label\": \"Manor at night\", \"kind\": \"shot\", \"dur\": 2.1, \"at\": 37.0}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "st1", "section": "São Tomé beaches", "ref": "00:33–00:38", "title": "Wide drone shot of the actual beach", "note": "Title over the turquoise beach, then the wide bay drone and the resort from the same angle. Matched still ready; animation pending.", "status": "To do", "order": 17, "shots_json": "[{\"img\": \"img/c020.jpg\", \"label\": \"São Tomé title\", \"kind\": \"title\", \"dur\": 1.6, \"at\": 39.1}, {\"img\": \"img/stp_43.jpg\", \"label\": \"Wide bay below the mountains\", \"kind\": \"drone\", \"dur\": 1.4, \"at\": 40.7}, {\"img\": \"img/st_still_E_A.jpg\", \"label\": \"Resort in the bay\", \"kind\": \"still\", \"dur\": 1.4, \"at\": 42.1}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "st2", "section": "São Tomé beaches", "ref": "00:38–00:43", "title": "Matched render along the developed beachfront", "note": "Headland drone → resort from the same angle, and bay → bay resort: both pairs ready. Headland still awaiting animation.", "status": "In progress", "order": 18, "shots_json": "[{\"img\": \"img/st_drone_B.jpg\", \"label\": \"Headland\", \"kind\": \"drone\", \"dur\": 1.4, \"at\": 43.5}, {\"img\": \"img/st_still_B_A.jpg\", \"label\": \"Resort on the headland\", \"kind\": \"still\", \"dur\": 1.4, \"at\": 44.9}, {\"img\": \"img/c022.jpg\", \"label\": \"Bay\", \"kind\": \"drone\", \"dur\": 1.4, \"at\": 46.3}, {\"img\": \"img/c023.jpg\", \"label\": \"Bay resort\", \"kind\": \"render\", \"dur\": 1.4, \"at\": 47.7}]", "ts": "2026-12-21T23:35:00+01:00"}, {"id": "st3", "section": "São Tomé beaches", "ref": "00:43–00:47", "title": "Reveal the flagship luxury resort", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 19, "shots_json": "[{\"img\": \"img/c024.jpg\", \"label\": \"Beach pavilion\", \"kind\": \"shot\", \"dur\": 1.5, \"at\": 49.1}, {\"img\": \"img/c025.jpg\", \"label\": \"Peninsula aerial\", \"kind\": \"shot\", \"dur\": 2.5, \"at\": 50.6}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "st4", "section": "São Tomé beaches", "ref": "00:47–00:51", "title": "Beach club, cabanas and people relaxing", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 20, "shots_json": "[{\"img\": \"img/c028.jpg\", \"label\": \"Sunbed reading\", \"kind\": \"shot\", \"dur\": 1.5, \"at\": 53.1}, {\"img\": \"img/c029.jpg\", \"label\": \"Couple, cocktails\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 54.6}, {\"img\": \"img/c030.jpg\", \"label\": \"Friends on the sand\", \"kind\": \"shot\", \"dur\": 1.2, \"at\": 55.9}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "st5", "section": "São Tomé beaches", "ref": "00:51–00:55", "title": "Dining, drinks and beachfront activities", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 21, "shots_json": "[{\"img\": \"img/c031.jpg\", \"label\": \"Seafood lunch\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 57.1}, {\"img\": \"img/c032.jpg\", \"label\": \"Beach volleyball\", \"kind\": \"shot\", \"dur\": 1.4, \"at\": 58.4}, {\"img\": \"img/c033.jpg\", \"label\": \"Kayaks\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 59.8}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "st6", "section": "São Tomé beaches", "ref": "00:55–00:59", "title": "Villas, pools and bamboo architecture in the forest", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 22, "shots_json": "[{\"img\": \"img/c034.jpg\", \"label\": \"Villa interior\", \"kind\": \"shot\", \"dur\": 1.4, \"at\": 61.1}, {\"img\": \"img/c035.jpg\", \"label\": \"Treehouse deck\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 62.5}, {\"img\": \"img/c036.jpg\", \"label\": \"Spa pavilion\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 63.8}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "st7", "section": "São Tomé beaches", "ref": "00:59–01:03", "title": "Wide hero animation of the development", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 23, "shots_json": "[{\"img\": \"img/c037.jpg\", \"label\": \"Sunset bar\", \"kind\": \"shot\", \"dur\": 1.2, \"at\": 65.1}, {\"img\": \"img/c038.jpg\", \"label\": \"Resort at night\", \"kind\": \"shot\", \"dur\": 2.8, \"at\": 66.3}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "pc1", "section": "Palha Carga", "ref": "01:03–01:07", "title": "Drone footage establishing Palha Carga", "note": "Chapter title over the coastline drone, then the district from the same angle. Render still to make.", "status": "To do", "order": 24, "shots_json": "[{\"img\": \"img/c039.jpg\", \"label\": \"Coastline (with title)\", \"kind\": \"drone\", \"dur\": 1.8, \"at\": 69.1}, {\"img\": \"img/c039.jpg\", \"label\": \"District on the coastline\", \"kind\": \"need\", \"dur\": 2.0, \"at\": 70.9}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "pc2", "section": "Palha Carga", "ref": "01:07–01:11", "title": "Matched aerial revealing the financial district", "note": "Beach drone → towers: pair ready (a close match, not exact).", "status": "In progress", "order": 25, "shots_json": "[{\"img\": \"img/c040a.jpg\", \"label\": \"Beach\", \"kind\": \"drone\", \"dur\": 2.0, \"at\": 72.9}, {\"img\": \"img/c040b.jpg\", \"label\": \"Towers on the beach\", \"kind\": \"render\", \"dur\": 2.2, \"at\": 74.9}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "pc3", "section": "Palha Carga", "ref": "01:11–01:15", "title": "Street-level CBD and Portuguese stone paving", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 26, "shots_json": "[{\"img\": \"img/c042.jpg\", \"label\": \"CBD street\", \"kind\": \"shot\", \"dur\": 1.4, \"at\": 77.1}, {\"img\": \"img/c043.jpg\", \"label\": \"Arcade café\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 78.5}, {\"img\": \"img/c044.jpg\", \"label\": \"Stone promenade\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 79.8}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "pc4", "section": "Palha Carga", "ref": "01:15–01:20", "title": "Startup founders meeting finance executives", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 27, "shots_json": "[{\"img\": \"img/c045.jpg\", \"label\": \"Co-working\", \"kind\": \"shot\", \"dur\": 1.6, \"at\": 81.1}, {\"img\": \"img/c046.jpg\", \"label\": \"Handshake\", \"kind\": \"shot\", \"dur\": 1.7, \"at\": 82.7}, {\"img\": \"img/c047.jpg\", \"label\": \"Evening team meeting\", \"kind\": \"shot\", \"dur\": 1.7, \"at\": 84.4}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "pc5", "section": "Palha Carga", "ref": "01:20–01:24", "title": "Waterfront towers and beachfront promenade", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 28, "shots_json": "[{\"img\": \"img/c049.jpg\", \"label\": \"Waterfront aerial\", \"kind\": \"shot\", \"dur\": 1.6, \"at\": 86.1}, {\"img\": \"img/c050.jpg\", \"label\": \"Cycle lane\", \"kind\": \"shot\", \"dur\": 1.4, \"at\": 87.7}, {\"img\": \"img/c051.jpg\", \"label\": \"Coastal cyclists\", \"kind\": \"shot\", \"dur\": 1.0, \"at\": 89.1}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "pc6", "section": "Palha Carga", "ref": "01:24–01:28", "title": "Beach clubs, cabanas and restaurants", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 29, "shots_json": "[{\"img\": \"img/c052.jpg\", \"label\": \"Beach gathering\", \"kind\": \"shot\", \"dur\": 1.5, \"at\": 90.1}, {\"img\": \"img/c053.jpg\", \"label\": \"Kitesurfing\", \"kind\": \"shot\", \"dur\": 1.06, \"at\": 91.6}, {\"img\": \"img/c054.jpg\", \"label\": \"Infinity pool\", \"kind\": \"shot\", \"dur\": 1.44, \"at\": 92.66}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "pc7", "section": "Palha Carga", "ref": "01:28–01:33", "title": "Hero aerial showing the scale of the development", "note": "Existing animated shots approved. Gap: a new hero aerial of the whole district is still needed.", "status": "To do", "order": 30, "shots_json": "[{\"img\": \"img/c055.jpg\", \"label\": \"Shoreline walk\", \"kind\": \"shot\", \"dur\": 1.6, \"at\": 94.1}, {\"img\": \"img/c056.jpg\", \"label\": \"Beach top view\", \"kind\": \"shot\", \"dur\": 2.0, \"at\": 95.7}, {\"img\": \"img/c057.jpg\", \"label\": \"Skyline at night\", \"kind\": \"shot\", \"dur\": 1.4, \"at\": 97.7}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "bg1", "section": "Baía das Gatas", "ref": "01:33–01:37", "title": "Wide drone establishing the entire bay", "note": "Chapter title over the bay drone, then the completed master plan from the same angle. Render still to make.", "status": "To do", "order": 31, "shots_json": "[{\"img\": \"img/c058.jpg\", \"label\": \"Bay (with title)\", \"kind\": \"drone\", \"dur\": 2.2, \"at\": 99.1}, {\"img\": \"img/c058.jpg\", \"label\": \"Bay, master plan built\", \"kind\": \"need\", \"dur\": 1.8, \"at\": 101.3}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "bg2", "section": "Baía das Gatas", "ref": "01:37–01:41", "title": "Matched view of the completed master plan", "note": "Lagoon drone, then the completed master plan from the same angle. Render still to make.", "status": "To do", "order": 32, "shots_json": "[{\"img\": \"img/c059.jpg\", \"label\": \"Lagoon\", \"kind\": \"drone\", \"dur\": 1.8, \"at\": 103.1}, {\"img\": \"img/c059.jpg\", \"label\": \"Lagoon, master plan built\", \"kind\": \"need\", \"dur\": 2.2, \"at\": 104.9}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "bg3", "section": "Baía das Gatas", "ref": "01:41–01:47", "title": "Hero flythrough of the distinct architectural worlds", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 33, "shots_json": "[{\"img\": \"img/c063.jpg\", \"label\": \"Afro Ibiza flythrough\", \"kind\": \"shot\", \"dur\": 1.6, \"at\": 107.1}, {\"img\": \"img/c064.jpg\", \"label\": \"Congo Rainforest\", \"kind\": \"shot\", \"dur\": 1.5, \"at\": 108.7}, {\"img\": \"img/c065.jpg\", \"label\": \"Nile Kingdoms\", \"kind\": \"shot\", \"dur\": 1.5, \"at\": 110.2}, {\"img\": \"img/c066.jpg\", \"label\": \"Caravan Kingdoms\", \"kind\": \"shot\", \"dur\": 1.4, \"at\": 111.7}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "bg4", "section": "Baía das Gatas", "ref": "01:47–01:51", "title": "Beach clubs, cabanas and people on the shoreline", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 34, "shots_json": "[{\"img\": \"img/c067.jpg\", \"label\": \"Shoreline walk\", \"kind\": \"shot\", \"dur\": 1.5, \"at\": 113.1}, {\"img\": \"img/c068.jpg\", \"label\": \"Sunbeds\", \"kind\": \"shot\", \"dur\": 1.2, \"at\": 114.6}, {\"img\": \"img/c069.jpg\", \"label\": \"Cabana\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 115.8}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "bg5", "section": "Baía das Gatas", "ref": "01:51–01:55", "title": "Kitesurfing, dining, dancing and other experiences", "note": "Existing animated shots approved. Gap: the brief asks for kitesurfing; no Gatas kitesurf shot yet.", "status": "In progress", "order": 35, "shots_json": "[{\"img\": \"img/c070.jpg\", \"label\": \"Pool restaurant\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 117.1}, {\"img\": \"img/c071.jpg\", \"label\": \"Pergola dining\", \"kind\": \"shot\", \"dur\": 1.3, \"at\": 118.4}, {\"img\": \"img/c072.jpg\", \"label\": \"Dancing in the water\", \"kind\": \"shot\", \"dur\": 1.4, \"at\": 119.7}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "bg6", "section": "Baía das Gatas", "ref": "01:55–01:59", "title": "Megaclub and festival architecture into evening", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 36, "shots_json": "[{\"img\": \"img/c073.jpg\", \"label\": \"Megaclub pool party\", \"kind\": \"shot\", \"dur\": 1.8, \"at\": 121.1}, {\"img\": \"img/c074.jpg\", \"label\": \"DJ under the arches\", \"kind\": \"shot\", \"dur\": 2.2, \"at\": 122.9}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "bg7", "section": "Baía das Gatas", "ref": "01:59–02:03", "title": "Final animation and Alpha branding", "note": "Existing animated shots from v25, approved.", "status": "Done", "order": 37, "shots_json": "[{\"img\": \"img/c075.jpg\", \"label\": \"Final singer\", \"kind\": \"shot\", \"dur\": 1.5, \"at\": 125.1}, {\"img\": \"img/c076.jpg\", \"label\": \"Alpha logo\", \"kind\": \"shot\", \"dur\": 2.5, \"at\": 126.6}]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck01", "section": "Acceptance checklist", "ref": "1. Structure", "title": "Four 30-second chapters, plus a short introduction", "note": "3s intro plus four 30s chapters, 2:03 total", "status": "To do", "order": 38, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck02", "section": "Acceptance checklist", "ref": "2. Structure", "title": "Every site introduced with actual drone footage", "note": "Each chapter opens on real drone footage", "status": "To do", "order": 39, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck03", "section": "Acceptance checklist", "ref": "3. Structure", "title": "Drone footage matched to corresponding development animations", "note": "2 drone angles matched; 7 matched renders in production", "status": "To do", "order": 40, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck04", "section": "Acceptance checklist", "ref": "4. Structure", "title": "No unrelated scenery or filler", "note": "Checked on the finished v26", "status": "To do", "order": 41, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck05", "section": "Acceptance checklist", "ref": "5. Structure", "title": "Previously approved sequences preserved", "note": "Afro Ibiza worlds sequence brought back", "status": "To do", "order": 42, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck06", "section": "Acceptance checklist", "ref": "6. Structure", "title": "Pacing appropriate to each destination", "note": "Checked on the finished v26", "status": "To do", "order": 43, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck07", "section": "Acceptance checklist", "ref": "7. Architecture", "title": "Monte Café historic restoration clearly visible", "note": "Manor before and after, restored courtyards and plantation life", "status": "To do", "order": 44, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck08", "section": "Acceptance checklist", "ref": "8. Architecture", "title": "São Tomé beachfront resort properly showcased", "note": "Resort reveal, villas, beach club and dining", "status": "To do", "order": 45, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck09", "section": "Acceptance checklist", "ref": "9. Architecture", "title": "Palha Carga financial and technology community depicted", "note": "Co-working, founders and executives meeting", "status": "To do", "order": 46, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck10", "section": "Acceptance checklist", "ref": "10. Architecture", "title": "Portuguese stone paving included", "note": "Wave-pattern stone promenade in Palha Carga", "status": "To do", "order": 47, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck11", "section": "Acceptance checklist", "ref": "11. Architecture", "title": "Gatas master plan and distinctive architectural worlds showcased", "note": "Worlds shown; matched master plan view to come", "status": "To do", "order": 48, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck12", "section": "Acceptance checklist", "ref": "12. Architecture", "title": "People, activities and actual beach experiences in all relevant chapters", "note": "People and activities in every chapter", "status": "To do", "order": 49, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck13", "section": "Acceptance checklist", "ref": "13. Quality", "title": "Sharp animations without visible grain or AI artifacts", "note": "Checked on the finished v26", "status": "To do", "order": 50, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck14", "section": "Acceptance checklist", "ref": "14. Quality", "title": "Authentic, appropriate African soundtrack with cleared usage rights", "note": "Checked on the finished v26", "status": "To do", "order": 51, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck15", "section": "Acceptance checklist", "ref": "15. Quality", "title": "Music synchronized with editing", "note": "Checked on the finished v26", "status": "To do", "order": 52, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck16", "section": "Acceptance checklist", "ref": "16. Quality", "title": "Minimal text and consistent branding", "note": "Checked on the finished v26", "status": "To do", "order": 53, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck17", "section": "Acceptance checklist", "ref": "17. Quality", "title": "Proposed developments distinguishable from existing footage", "note": "Checked on the finished v26", "status": "To do", "order": 54, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "ck18", "section": "Acceptance checklist", "ref": "18. Quality", "title": "Full review against all historical CEO feedback", "note": "Checked on the finished v26", "status": "To do", "order": 55, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "fb01", "section": "Past feedback", "ref": "Oct 24", "title": "Investor audience, quality of architecture, music and rapid engagement", "note": "Re-checked against v26", "status": "To do", "order": 56, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "fb02", "section": "Past feedback", "ref": "Oct 25", "title": "Corresponding drone footage and architectural renders", "note": "Drone and renders now paired; two matched renders to come", "status": "To do", "order": 57, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "fb03", "section": "Past feedback", "ref": "Oct 31", "title": "Culture, people, megaclubs and shared spaces", "note": "Re-checked against v26", "status": "To do", "order": 58, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "fb04", "section": "Past feedback", "ref": "Nov 10", "title": "Show the complete Baía das Gatas development and its different worlds", "note": "Re-checked against v26", "status": "To do", "order": 59, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "fb05", "section": "Past feedback", "ref": "Nov 23", "title": "Specific cuts and flythroughs to preserve; minimal typography", "note": "Re-checked against v26", "status": "To do", "order": 60, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "fb06", "section": "Past feedback", "ref": "Dec 3", "title": "Grainy animations, missed feedback and production quality", "note": "Re-checked against v26", "status": "To do", "order": 61, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "fb07", "section": "Past feedback", "ref": "Dec 13", "title": "More close-ups of people, lobster, kitesurfing and experiences", "note": "Seafood, kitesurfing and close-ups of people included", "status": "To do", "order": 62, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "fb08", "section": "Past feedback", "ref": "Dec 14", "title": "Precise corrections to v20", "note": "Re-checked against v26", "status": "To do", "order": 63, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "fb09", "section": "Past feedback", "ref": "Dec 20", "title": "Restore the original editing technique, chapter durations and musical direction", "note": "Chapter durations restored; music still to come", "status": "To do", "order": 64, "shots_json": "[]", "ts": "2026-12-21T21:00:00+01:00"}, {"id": "a01", "section": "Activity", "ref": "21 Dec · 21:10", "title": "v26 plan and production monitor set up from Bradford's brief", "note": "", "status": "Done", "order": 201, "shots_json": "[]", "ts": "2026-12-21T21:10:00+01:00"}, {"id": "a02", "section": "Activity", "ref": "21 Dec · 21:34", "title": "Opening kept at 9s with the map; film set at 2:09", "note": "", "status": "Done", "order": 202, "shots_json": "[]", "ts": "2026-12-21T21:45:00+01:00"}, {"id": "a03", "section": "Activity", "ref": "21 Dec · 21:47", "title": "Monte Café: 4 matched stills made from the exact drone angles", "note": "", "status": "Done", "order": 203, "shots_json": "[]", "ts": "2026-12-21T22:15:00+01:00"}, {"id": "a04", "section": "Activity", "ref": "21 Dec · 22:35", "title": "Existing animated shots from v25 approved across all chapters", "note": "", "status": "Done", "order": 204, "shots_json": "[]", "ts": "2026-12-21T22:40:00+01:00"}, {"id": "a05", "section": "Activity", "ref": "21 Dec · 23:08", "title": "São Tomé: wide bay still made and placed", "note": "", "status": "Done", "order": 205, "shots_json": "[]", "ts": "2026-12-21T23:00:00+01:00"}, {"id": "a06", "section": "Activity", "ref": "21 Dec · 23:20", "title": "São Tomé headland redone three ways; the first version chosen", "note": "", "status": "Done", "order": 206, "shots_json": "[]", "ts": "2026-12-21T23:20:00+01:00"}, {"id": "mu0", "section": "Music", "chapter": "Intro", "order": 300, "ref": "00:00–00:09", "title": "Opening: Alpha logo and the map", "note": "Soft lead-in that rises into the Monte Café track", "status": "To do", "audio": "", "video": "intro_film.mp4", "shots_json": "[]", "ts": "2026-12-22T00:25:00+01:00", "poster": "img/intro_poster.jpg", "film_note": "The 9-second opening: the Alpha logo, then the map to Cabo Verde and São Tomé. Accepted. Silent for now: its soft lead-in comes with the music step."}, {"id": "mu1", "section": "Music", "chapter": "Monte Café", "order": 301, "ref": "00:09–00:39", "title": "Peaceful, authentic African acoustic", "note": "São Toméan fingerpicked guitar, light hand percussion, no heavy drums", "status": "To do", "audio": "", "video": "", "shots_json": "[]", "ts": "2026-12-21T23:30:00+01:00"}, {"id": "mu2", "section": "Music", "chapter": "São Tomé beaches", "order": 302, "ref": "00:39–01:09", "title": "Sophisticated tropical Afro-house", "note": "Marimba, soft congas, warm pads, deep bassline; sunset beach-club feel", "status": "To do", "audio": "", "video": "", "shots_json": "[]", "ts": "2026-12-21T23:30:00+01:00"}, {"id": "mu3", "section": "Music", "chapter": "Palha Carga", "order": 303, "ref": "01:09–01:39", "title": "Modern, sophisticated Cape Verdean Afro-house", "note": "Funaná-style riff over a polished house beat; urban and international", "status": "To do", "audio": "", "video": "", "shots_json": "[]", "ts": "2026-12-21T23:30:00+01:00"}, {"id": "mu4", "section": "Music", "chapter": "Baía das Gatas", "order": 304, "ref": "01:39–02:09", "title": "High-energy Afro-house, Danni Gato as the reference", "note": "Driving percussion and chants, a big build into the megaclub, landing on the Alpha logo", "status": "To do", "audio": "", "video": "", "shots_json": "[]", "ts": "2026-12-21T23:30:00+01:00"}, {"id": "a07", "section": "Activity", "ref": "21 Dec · 23:35", "order": 207, "status": "Done", "title": "São Tomé headland still placed: Step 3 complete", "note": "", "shots_json": "[]", "ts": "2026-12-21T23:35:00+01:00"}, {"id": "meta", "section": "Meta", "title": "Last updated", "ts": "2026-12-22T00:25:00+01:00", "status": "Done", "order": 0, "shots_json": "[]"}, {"id": "cut", "section": "Cut", "order": 0, "status": "To do", "ts": "2026-12-22T00:25:00+01:00", "shots_json": "[]", "title": "v26 · first cut", "note": "The new cut plays here once the drone → vision shots are animated and each chapter is cut with its own music. The opening is ready; Monte Café comes next.", "ref": "In the works · 2:09 · 1080p", "poster": "img/mc_still_1B.jpg", "label": "The new cut", "soon": "Drone today, then the vision from the same angle", "preview": "intro_film.mp4", "preview_label": "Watch the opening, ready now · 0:09"}, {"id": "chg0", "section": "Changes", "chapter": "Intro", "order": 0, "status": "Done", "ts": "2026-12-21T23:55:00+01:00", "shots_json": "[]", "title": "What changes from v25, the version you reviewed", "note": "Kept from v25: the 9-second opening with the Alpha logo and the map"}, {"id": "chg1", "section": "Changes", "chapter": "Monte Café", "order": 0, "status": "Done", "ts": "2026-12-21T23:55:00+01:00", "shots_json": "[]", "title": "What changes from v25, the version you reviewed", "note": "New: four drone shots of the estate today, each followed by the restored estate from the exact same angle\nKept from v25: the lifestyle moments already animated (garden, courtyards, coffee, terrace)\nPace held at about 1.3–2 seconds per shot\nMusic: its own peaceful, acoustic African track"}, {"id": "chg2", "section": "Changes", "chapter": "São Tomé beaches", "order": 0, "status": "Done", "ts": "2026-12-21T23:55:00+01:00", "shots_json": "[]", "title": "What changes from v25, the version you reviewed", "note": "New: the wide bay and the headland, each from the drone and then as the resort from the same angle\nKept: the bay → bay resort pair and the beach lifestyle moments from v25\nMusic: its own tropical Afro-house track"}, {"id": "chg3", "section": "Changes", "chapter": "Palha Carga", "order": 0, "status": "Done", "ts": "2026-12-21T23:55:00+01:00", "shots_json": "[]", "title": "What changes from v25, the version you reviewed", "note": "Coming next: a coastline drone → vision pair and a new hero aerial of the district\nKept from v25: the promenade and lifestyle moments\nMusic: its own Cape Verdean Afro-house track"}, {"id": "chg4", "section": "Changes", "chapter": "Baía das Gatas", "order": 0, "status": "Done", "ts": "2026-12-21T23:55:00+01:00", "shots_json": "[]", "title": "What changes from v25, the version you reviewed", "note": "Coming: bay and lagoon drone → vision pairs, plus a kitesurfing shot\nKept from v25: Afro Ibiza and the lifestyle moments\nMusic: its own high-energy Afro-house track, Danni Gato as the reference"}, {"id": "a08", "section": "Activity", "ref": "22 Dec · 00:25", "order": 208, "status": "Done", "title": "Opening (0:09) accepted and cut as its own film", "note": "", "shots_json": "[]", "ts": "2026-12-22T00:25:00+01:00"}];
+</script>
+</head><body><div class="fvwrap">
+<style>
+.fv { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1100px; }
+.fv .eyebrow { font-size: var(--cds-font-size-caption); letter-spacing: .14em; text-transform: uppercase; color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.fv h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0 0 var(--cds-gap-sm); }
+.fv .intro { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 640px; margin: 0 0 var(--cds-gap-xl); line-height: 1.55; }
+.fv h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: var(--cds-gap-xl) 0 var(--cds-gap-xs); }
+.fv .h2sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-md); }
+.fv .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) * 2); padding: var(--cds-pad-lg); }
+
+/* top row */
+.fv .top { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); }
+.fv .ringwrap { display: flex; align-items: center; gap: var(--cds-gap-lg); }
+.fv .ring { width: 104px; height: 104px; flex: none; }
+.fv .ring svg { width: 104px; height: 104px; display: block; }
+.fv .ringtext b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 34px; font-variant-numeric: tabular-nums; }
+.fv .muted { color: var(--color-fg-muted); }
+.fv .small { font-size: var(--cds-font-size-caption); }
+.fv .now-label { display: inline-flex; align-items: center; gap: 8px; font-size: var(--cds-font-size-caption); letter-spacing: .1em; text-transform: uppercase; color: var(--color-warn); margin: 0 0 var(--cds-gap-sm); }
+.fv .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--color-warn); display: inline-block; }
+@media (prefers-reduced-motion: no-preference) { .fv .pulse { animation: fvpulse 1.6s var(--cds-ease-out) infinite; } }
+@keyframes fvpulse { 0% { box-shadow: 0 0 0 0 rgba(217,119,6,.5); } 100% { box-shadow: 0 0 0 10px rgba(217,119,6,0); } }
+.fv .now-title { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 6px; line-height: 1.35; }
+
+/* film strip */
+.fv .strip { display: flex; gap: 3px; height: 46px; border-radius: 10px; overflow: hidden; }
+.fv .seg { flex-basis: 0; min-width: 4px; background: var(--color-border-line); cursor: pointer; transition: opacity .2s, transform .2s; border: none; padding: 0; }
+.fv .seg.done { background: var(--color-ok); }
+.fv .seg.doing { background: var(--color-warn); }
+.fv .seg:hover, .fv .seg:focus-visible { opacity: .75; outline: 2px solid var(--color-fg); outline-offset: -2px; }
+.fv .stripnames { display: flex; gap: 3px; margin-top: 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fv .stripnames span { flex-basis: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fv .stripcap { margin-top: var(--cds-gap-sm); min-height: 1.6em; font-size: var(--cds-font-size-body); }
+.fv .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); margin-top: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fv .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--color-border-line); }
+.fv .legend i.done { background: var(--color-ok); } .fv .legend i.doing { background: var(--color-warn); }
+
+/* chapters */
+.fv .chapters { display: grid; gap: var(--cds-gap-sm); }
+.fv details.chap { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) * 2); overflow: hidden; }
+.fv details.chap > summary { list-style: none; cursor: pointer; padding: var(--cds-pad-md) var(--cds-pad-lg); display: grid; grid-template-columns: 1fr auto; gap: 4px var(--cds-gap-md); align-items: center; }
+.fv details.chap > summary::-webkit-details-marker { display: none; }
+.fv .chapname { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); }
+.fv .chaptime { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.fv .dots { display: flex; gap: 6px; justify-content: flex-end; align-items: center; }
+.fv .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--color-border-line); }
+.fv .dot.done { background: var(--color-ok); border-color: var(--color-ok); }
+.fv .dot.doing { background: var(--color-warn); border-color: var(--color-warn); }
+.fv .chev { color: var(--color-fg-muted); font-size: 12px; margin-left: 6px; transition: transform .2s; }
+.fv details[open] .chev { transform: rotate(90deg); }
+.fv .steps { list-style: none; margin: 0; padding: 0 var(--cds-pad-lg) var(--cds-pad-md); }
+.fv .step { display: grid; grid-template-columns: 28px 92px 1fr; gap: var(--cds-gap-sm); padding: 10px 0; border-top: 1px solid var(--color-border-line); align-items: start; }
+.fv .icon { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; border: 1.5px solid var(--color-border-line); color: var(--color-fg-muted); }
+.fv .icon.done { background: var(--color-ok); border-color: var(--color-ok); color: #fff; }
+.fv .icon.doing { border-color: var(--color-warn); color: var(--color-warn); }
+.fv .stime { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.fv .stitle { margin: 0; line-height: 1.4; }
+.fv .snote { margin: 2px 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+@media (max-width: 520px) { .fv .step { grid-template-columns: 28px minmax(0, 1fr); } .fv .stime { grid-column: 2; padding-top: 0; } .fv .step > div { grid-column: 2; } }
+
+/* lists */
+.fv .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.fv .ticks { list-style: none; margin: 0; padding: 0; }
+.fv .ticks li { display: grid; grid-template-columns: 28px 1fr; gap: var(--cds-gap-sm); padding: 8px 0; border-top: 1px solid var(--color-border-line); }
+.fv .ticks li:first-child { border-top: none; }
+.fv .grouphead { font-size: var(--cds-font-size-caption); letter-spacing: .1em; text-transform: uppercase; color: var(--color-fg-muted); margin: var(--cds-gap-md) 0 4px; }
+.fv .grouphead:first-child { margin-top: 0; }
+.fv .foot { margin-top: var(--cds-gap-xl); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+</style>
+<style>
+.fv .tabs { display: flex; gap: 6px; margin: 0 0 var(--cds-gap-lg); flex-wrap: wrap; }
+.fv .tab { border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg-muted); border-radius: 999px; padding: 8px 18px; font: inherit; font-size: var(--cds-font-size-body); cursor: pointer; }
+.fv .tab[aria-selected="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.fv .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: var(--cds-gap-sm); }
+.fv .tile .timg { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--color-border-line); margin: -4px -4px 4px; }
+.fv .tile .timg img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+.fv .tile:hover .timg img { transform: scale(1.05); }
+.fv .live { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--cds-gap-lg); background: linear-gradient(135deg, #fffaf1 0%, #ffffff 60%); border-color: #f3d9b1; }
+.fv .live .lt { font-family: var(--font-anthropic-serif); font-size: 26px; line-height: 1.2; margin: 6px 0 8px; }
+.fv .live .ln { color: var(--color-fg-muted); margin: 0 0 14px; }
+.fv .live .lp { height: 6px; border-radius: 999px; background: var(--color-border-line); overflow: hidden; margin-top: 8px; }
+.fv .live .lp span { display: block; height: 100%; background: var(--color-warn); border-radius: 999px; }
+.fv .live .lsub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 6px; }
+.fv .live .nx { margin-top: 14px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fv .live .nx b { color: var(--color-fg); font-weight: 500; }
+.fv .jm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fv .jmc { border: 1px solid var(--color-border-line); border-radius: 10px; background: #fff; padding: 6px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.fv .jmc:hover { border-color: var(--color-fg-muted); }
+.fv .jmc .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.fv .jmc .two img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; display: block; }
+.fv .jmc small { display: block; font-size: 12px; margin: 5px 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fv .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--cds-gap-lg); }
+.fv .mcard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--cds-gap-lg); margin-bottom: var(--cds-gap-md); }
+.fv .mcard .mt { font-family: var(--font-anthropic-serif); font-size: 22px; }
+.fv .mcard .mtime { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fv .mcard .mstyle { margin: 12px 0 4px; font-weight: 500; }
+.fv .mcard .mnote { color: var(--color-fg-muted); font-size: 14px; margin: 0; }
+.fv .stages { display: grid; gap: 10px; }
+.fv .stage { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; border: 1px solid var(--color-border-line); border-radius: 10px; padding: 10px 12px; }
+.fv .stage .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; border: 1.5px solid var(--color-border-line); color: var(--color-fg-muted); }
+.fv .stage.ok .n { background: var(--color-ok); border-color: var(--color-ok); color: #fff; }
+.fv .stage.go .n { border-color: var(--color-warn); color: var(--color-warn); }
+.fv .stage b { font-weight: 500; display: block; }
+.fv .stage small { color: var(--color-fg-muted); font-size: 12px; }
+.fv .stage audio, .fv .stage video { grid-column: 1 / -1; width: 100%; border-radius: 8px; }
+.fv .slot { grid-column: 1 / -1; border: 1.5px dashed var(--color-border-line); border-radius: 8px; padding: 10px; text-align: center; font-size: 12.5px; color: var(--color-fg-muted); }
+.fv .mfinal { display: block; }
+@media (max-width: 760px) { .fv .mcard { grid-template-columns: 1fr; } }
+.fv .feed { list-style: none; margin: 0; padding: 0; }
+.fv .feed li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--color-border-line); }
+.fv .feed li:first-child { border-top: none; padding-top: 0; }
+.fv .feed i { width: 10px; height: 10px; border-radius: 50%; background: var(--color-ok); margin-top: 6px; }
+.fv .feed li.p i { background: var(--color-warn); }
+.fv .feed small { display: block; color: var(--color-fg-muted); font-size: 12px; }
+@media (max-width: 820px) { .fv .live, .fv .cols { grid-template-columns: 1fr; } }
+.fv .tile { text-align: left; font: inherit; color: inherit; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) * 2); padding: var(--cds-pad-md); cursor: pointer; display: grid; gap: 8px; }
+.fv .tile:hover, .fv .tile:focus-visible { border-color: var(--color-fg-muted); }
+.fv .tile .tn { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); }
+.fv .tile .tc { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fv .tile .tbar { height: 6px; border-radius: 999px; background: var(--color-border-line); overflow: hidden; }
+.fv .tile .tbar span { display: block; height: 100%; background: var(--color-ok); }
+.fv .tile.complete .tc { color: var(--color-ok); }
+</style>
+<style>
+.fv .shots { display: flex; flex-wrap: nowrap; gap: 10px; margin-top: 10px; align-items: flex-start; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+.fv .shots > * { scroll-snap-align: start; flex: none; }
+.fv .shots .shot { width: 168px; }
+@media (max-width: 520px) { .fv .shots .shot { width: 150px; } }
+.fv .summary { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 var(--cds-gap-lg); }
+.fv .summary span { font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 5px 12px; color: var(--color-fg); background: var(--color-panel); }
+.fv .summary span.now { border-color: var(--color-warn); color: var(--color-warn); }
+.fv .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-top: 10px; }
+.fv .scard { border: 1px solid var(--color-border-line); border-radius: 12px; padding: 10px; background: var(--color-panel); cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.fv .scard:hover { border-color: var(--color-fg-muted); }
+.fv .scard .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fv .scard .two div { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--color-border-line); }
+.fv .scard img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fv .scard .need img { filter: grayscale(1) blur(2px) brightness(.6); }
+.fv .scard .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 2px 0; }
+.fv .scard .meta b { font-weight: 500; font-size: 14px; }
+.fv .scard small { display: block; color: var(--color-fg-muted); font-size: 12px; margin: 2px 2px 0; }
+.fv .st { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; background: var(--color-border-line); color: var(--color-fg); }
+.fv .st.ok { background: #e7f5ec; color: var(--color-ok); }
+.fv .st.rv { background: #fff4e5; color: #b45309; }
+.fv .st.mk { background: transparent; border: 1px dashed var(--color-fg-muted); color: var(--color-fg-muted); }
+.fv .sgh { display: flex; align-items: center; gap: 10px; margin: 22px 0 0; font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); }
+.fv .sgh:first-child { margin-top: 0; }
+.fv .cmp { position: relative; width: min(1100px, 92vw); aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+.fv .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fv .cmp .top { clip-path: inset(0 0 0 50%); }
+.fv .cmp .line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; box-shadow: 0 0 8px rgba(0,0,0,.5); pointer-events: none; }
+.fv .cmp .lab { position: absolute; top: 10px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(0,0,0,.55); padding: 3px 8px; border-radius: 6px; }
+.fv .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.fv dialog.lb .hint { color: rgba(255,255,255,.75); font-size: 13px; margin-top: 6px; }
+.fv .shot { width: 168px; margin: 0; padding: 0; border: none; background: none; text-align: left; font: inherit; color: inherit; cursor: zoom-in; }
+.fv .shot .ph { position: relative; width: 168px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--color-border-line); }
+.fv .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fv .shot .tag { position: absolute; left: 6px; top: 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; color: #fff; background: #2a5aa8; }
+.fv .shot .tag.r { background: var(--color-ok); }
+.fv .shot .tag.s { background: var(--color-warn); }
+.fv .qrow { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 12px 0; border-top: 1px solid var(--color-border-line); }
+.fv .qrow:first-child { border-top: none; }
+.fv .qhead { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fv .shot.need .ph { outline: 2px dashed var(--color-warn); outline-offset: -2px; }
+.fv .shot.need img { filter: grayscale(1) blur(2px) brightness(.55); }
+.fv .shot.need .over { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 6px; }
+.fv .shot .cap { font-size: var(--cds-font-size-caption); margin-top: 5px; line-height: 1.3; }
+.fv .shot .tim { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.fv .arrow { align-self: center; color: var(--color-fg-muted); margin: 0 -4px 28px; font-size: 16px; }
+.fv dialog.lb { border: none; padding: 0; background: transparent; max-width: min(1100px, 94vw); }
+.fv dialog.lb::backdrop { background: rgba(0,0,0,.78); }
+.fv dialog.lb img { width: 100%; border-radius: 10px; display: block; }
+.fv dialog.lb .lbcap { color: #fff; margin-top: 10px; font-size: var(--cds-font-size-body); }
+.fv dialog.lb button { position: absolute; right: 10px; top: 10px; background: rgba(0,0,0,.6); color: #fff; border: none; border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font-size: 16px; }
+.fv .pairs b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 34px; font-variant-numeric: tabular-nums; }
+.fv .pairbar { display: flex; gap: 4px; margin-top: 10px; flex-wrap: wrap; }
+.fv .pairbar span { width: 22px; height: 8px; border-radius: 999px; background: var(--color-border-line); }
+.fv .pairbar span.ok { background: var(--color-ok); }
+@media (max-width: 520px) { .fv .shot, .fv .shot .ph { width: 140px; } }
+.fv .stamp { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px; color: var(--color-fg-muted); margin: -4px 0 14px; }
+.fv .stamp .upd::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--color-ok); margin-right: 7px; vertical-align: 1px; }
+.fv .stamp .nw { color: #0b6bcb; font-weight: 500; }
+.fv .newtag { display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: #0b6bcb; border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; line-height: 1.4; }
+.fv .tile { position: relative; }
+.fv .tile > .newtag { position: absolute; top: 8px; right: 8px; margin: 0; z-index: 2; }
+.fv .jmc, .fv .scard { position: relative; }
+.fv .jmc > .newtag, .fv .scard > .newtag { position: absolute; top: 6px; left: 6px; margin: 0; z-index: 2; }
+.fv .cut { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--cds-gap-lg); align-items: center; margin-top: var(--cds-gap-md); }
+.fv .cut video { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; display: block; }
+.fv .cut .soon { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #111; }
+.fv .cut .soon img { width: 100%; height: 100%; object-fit: cover; filter: blur(2px) brightness(.55) saturate(.9); transform: scale(1.04); }
+.fv .cut .sov { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #fff; text-align: center; padding: 16px; }
+.fv .cut .sov .pbtn { width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.75); display: grid; place-items: center; font-size: 20px; padding-left: 4px; opacity: .85; }
+.fv .cut .sov b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 26px; letter-spacing: .01em; }
+.fv .cut .sov small { font-size: 13px; opacity: .85; max-width: 34ch; }
+.fv .cut .ct { font-family: var(--font-anthropic-serif); font-size: 24px; line-height: 1.2; margin: 4px 0 8px; }
+.fv .cut .cn { color: var(--color-fg-muted); font-size: 14px; margin: 0 0 12px; }
+.fv .cut .cm { font-size: 12.5px; color: var(--color-fg-muted); }
+@media (max-width: 760px) { .fv .cut { grid-template-columns: 1fr; } }
+.fv .v25 { margin: 4px 0 14px; }
+.fv .chfilm:empty { display: none; }
+.fv .chfilm { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--cds-gap-md); align-items: center; border: 1px solid var(--color-border-line); border-radius: 10px; padding: 12px; margin: 4px 0 12px; }
+.fv .chfilm video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; display: block; }
+.fv .chfilm b { display: block; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 20px; margin-bottom: 4px; }
+.fv .chfilm small { color: var(--color-fg-muted); font-size: 13px; }
+@media (max-width: 760px) { .fv .chfilm { grid-template-columns: 1fr; } }
+.fv .cut .pv { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--color-border-line); background: #fff; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13.5px; cursor: pointer; }
+.fv .cut .pv:hover { border-color: #111; }
+.fv .v25:empty { display: none; }
+.fv .v25 .box { border: 1px solid var(--color-border-line); border-left: 3px solid #0b6bcb; border-radius: 8px; padding: 10px 14px; background: rgba(11, 107, 203, .04); }
+.fv .v25 .box b { display: block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #0b6bcb; margin-bottom: 6px; }
+.fv .v25 ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.fv .v25 li { margin: 3px 0; }
+</style>
+<div class="fv">
+  <p class="eyebrow">Alpha · São Tomé &amp; Cabo Verde Investor Film</p>
+  <h1 id="title">v26: building the film, step by step</h1>
+  <p class="intro">This page follows the CEO's v26 brief. Every drone shot of the site today is followed by the same view rebuilt as the vision. Stills are reviewed here before anything is animated. Tap any shot to see it large, or any drone → vision pair to compare the two.</p>
+
+  <div class="stamp" data-draw="stamp" data-source="items"></div>
+  <div class="summary" data-draw="summary" data-source="items"></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="tab" role="tab" data-tab="chapters" aria-selected="false">Chapters</button>
+    <button class="tab" role="tab" data-tab="stills" aria-selected="false">Stills</button>
+    <button class="tab" role="tab" data-tab="queue" aria-selected="false">Animation queue</button>
+    <button class="tab" role="tab" data-tab="music" aria-selected="false">Music &amp; chapter films</button>
+    <button class="tab" role="tab" data-tab="checks" aria-selected="false">CEO checklist</button>
+  </div>
+
+  <section id="overview" data-panel>
+    <div class="card live" id="live" data-embeddable>
+      <div class="lv-l">
+        <p class="now-label" id="livelabel"><span class="pulse"></span>Live · working on now</p>
+        <div data-draw="live" data-source="items"></div>
+      </div>
+      <div class="lv-r">
+        <p class="now-label" style="color:var(--color-fg-muted)">Just made · tap to compare</p>
+        <div class="jm" data-draw="justmade" data-source="items"></div>
+      </div>
+    </div>
+
+    <div class="card cut" id="latestcut" data-draw="cut" data-source="items"></div>
+
+    <div class="top" style="margin-top:var(--cds-gap-md)">
+      <div class="card ringwrap" id="overall" data-embeddable>
+        <div class="ring" data-draw="ring" data-source="progress"></div>
+        <div class="ringtext">
+          <b data-draw="pct" data-source="progress" data-where="section=All" data-field="pct">—</b><b>%</b>
+          <div class="muted"><span data-draw="done" data-source="progress" data-where="section=All" data-field="done">—</span> of <span data-draw="total" data-source="progress" data-where="section=All" data-field="total">—</span> plan steps done for the whole film</div>
+        </div>
+      </div>
+      <div class="card pairs" id="pairs" data-embeddable>
+        <p class="now-label" style="color:var(--color-fg-muted)">Drone → vision pairs</p>
+        <div><b data-draw="pairaligned" data-source="pairs" data-where="section=All" data-field="aligned">—</b><b> / </b><b data-draw="pairtotal" data-source="pairs" data-where="section=All" data-field="total">—</b></div>
+        <div class="muted small">stills aligned to the drone · <span data-draw="pairready" data-source="pairs" data-where="section=All" data-field="ready">—</span> animated</div>
+        <div class="pairbar" data-draw="pairbar" data-source="pairs"></div>
+      </div>
+      <div class="card pairs" id="runtime">
+        <p class="now-label" style="color:var(--color-fg-muted)">The film</p>
+        <div><b>2:09</b></div>
+        <div class="muted small">9s opening with the map, then four 30-second chapters</div>
+      </div>
+    </div>
+
+    <h2 id="chapter-tiles">Chapters</h2>
+    <p class="h2sub">Tap a chapter to open its shots.</p>
+    <div class="tiles" data-draw="tiles" data-source="progress"></div>
+
+    <div class="cols">
+      <div>
+        <h2 id="plan">The plan, step by step</h2>
+        <p class="h2sub">One step at a time, from the beginning of the film.</p>
+        <div class="card" id="workplan" data-embeddable>
+          <ul class="ticks" data-draw="plan" data-source="items"></ul>
+        </div>
+      </div>
+      <div>
+        <h2 id="activity">Recent activity</h2>
+        <p class="h2sub">What has been done, newest first.</p>
+        <div class="card" id="feed"><ul class="feed" data-draw="activity" data-source="items"></ul></div>
+      </div>
+    </div>
+
+    <h2 id="film">The film, 2:09</h2>
+    <p class="h2sub">Each block is one moment of the brief. Tap a block to see what it is.</p>
+    <div class="card" id="filmstrip" data-embeddable>
+      <div data-draw="strip" data-source="items"></div>
+      <div class="legend"><span><i class="done"></i>Done</span><span><i class="doing"></i>In progress</span><span><i></i>Still to make</span></div>
+    </div>
+
+  </section>
+
+  <section id="chapters" data-panel hidden>
+    <div class="chapters">
+      <details class="chap" id="ch-intro" data-section="Intro">
+        <summary><div><div class="chapname">Introduction</div><div class="chaptime">00:00–00:09 · Alpha logo and the map</div></div><div class="dots" data-draw="dots" data-section="Intro"></div></summary>
+        <div class="chfilm" data-draw="chapfilm" data-section="Intro"></div>
+        <div class="v25" data-draw="changes" data-section="Intro"></div>
+        <ul class="steps" data-draw="steps" data-section="Intro"></ul>
+      </details>
+      <details class="chap" id="ch-monte" data-section="Monte Café">
+        <summary><div><div class="chapname">Monte Café</div><div class="chaptime">00:09–00:39 · historic plantation restoration</div></div><div class="dots" data-draw="dots" data-section="Monte Café"></div></summary>
+        <div class="chfilm" data-draw="chapfilm" data-section="Monte Café"></div>
+        <div class="v25" data-draw="changes" data-section="Monte Café"></div>
+        <ul class="steps" data-draw="steps" data-section="Monte Café"></ul>
+      </details>
+      <details class="chap" id="ch-saotome" data-section="São Tomé beaches">
+        <summary><div><div class="chapname">São Tomé beaches</div><div class="chaptime">00:39–01:09 · Afro-Bali beachfront resort</div></div><div class="dots" data-draw="dots" data-section="São Tomé beaches"></div></summary>
+        <div class="chfilm" data-draw="chapfilm" data-section="São Tomé beaches"></div>
+        <div class="v25" data-draw="changes" data-section="São Tomé beaches"></div>
+        <ul class="steps" data-draw="steps" data-section="São Tomé beaches"></ul>
+      </details>
+      <details class="chap" id="ch-carga" data-section="Palha Carga">
+        <summary><div><div class="chapname">Palha Carga</div><div class="chaptime">01:09–01:39 · financial district by the sea</div></div><div class="dots" data-draw="dots" data-section="Palha Carga"></div></summary>
+        <div class="chfilm" data-draw="chapfilm" data-section="Palha Carga"></div>
+        <div class="v25" data-draw="changes" data-section="Palha Carga"></div>
+        <ul class="steps" data-draw="steps" data-section="Palha Carga"></ul>
+      </details>
+      <details class="chap" id="ch-gatas" data-section="Baía das Gatas">
+        <summary><div><div class="chapname">Baía das Gatas</div><div class="chaptime">01:39–02:09 · Afro-Ibiza and its architectural worlds</div></div><div class="dots" data-draw="dots" data-section="Baía das Gatas"></div></summary>
+        <div class="chfilm" data-draw="chapfilm" data-section="Baía das Gatas"></div>
+        <div class="v25" data-draw="changes" data-section="Baía das Gatas"></div>
+        <ul class="steps" data-draw="steps" data-section="Baía das Gatas"></ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="stills" data-panel hidden>
+    <p class="h2sub">Every drone angle in the film and its matched still, built from the exact drone view. Tap a pair and drag across it to compare the site today with the vision. Emmanuel approves each still before it is animated.</p>
+    <div class="card" id="stillscard">
+      <div data-draw="stillsgrid" data-source="items"></div>
+    </div>
+  </section>
+
+  <section id="queue" data-panel hidden>
+    <p class="h2sub">Drone shots whose matched still is ready and aligned to the exact drone angle. Each one is waiting to be animated (Kling 3.0 Pro, 1080p) after approval.</p>
+    <div class="card" id="queuecard">
+      <div data-draw="queue" data-source="items"></div>
+    </div>
+    <h2>Renders still to make</h2>
+    <p class="h2sub">Drone angles whose matched render has not been made yet.</p>
+    <div class="card" id="todocard">
+      <div data-draw="todo" data-source="items"></div>
+    </div>
+  </section>
+
+  <section id="music" data-panel hidden>
+    <p class="h2sub">Each chapter gets its own original track in the style Bradford set, then is cut as its own short film with that music. When all four play well on their own, they are joined into the full v26.</p>
+    <div data-draw="music" data-source="items"></div>
+    <div class="card mfinal" id="finalfilm"><div data-draw="finalfilm" data-source="items"></div></div>
+  </section>
+
+  <section id="checks" data-panel hidden>
+    <div class="two">
+      <div class="card" id="checklist">
+        <div data-draw="checklist" data-source="items"></div>
+      </div>
+      <div class="card" id="feedback">
+        <p class="grouphead">Past feedback, re-checked</p>
+        <ul class="ticks" data-draw="feedback" data-source="items"></ul>
+        
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Updated by Emmanuel's AI production agent as the work moves forward.</p>
+</div>
+<script>
+dash.calc('progress', {
+  inputs: ['items'],
+  title: 'Progress by section',
+  description: 'Steps marked Done, and In progress, out of all steps in each section and overall.',
+  fn: (items) => {
+    const order = ['Planning', 'Intro', 'Monte Café', 'São Tomé beaches', 'Palha Carga', 'Baía das Gatas', 'Acceptance checklist', 'Past feedback'];
+    const count = (rows) => {
+      const done = rows.filter((r) => r.status === 'Done').length;
+      const doing = rows.filter((r) => r.status === 'In progress').length;
+      return { done, doing, total: rows.length, pct: rows.length ? Math.round((100 * done) / rows.length) : 0 };
+    };
+    const out = [{ section: 'All', ...count(items) }];
+    for (const section of order) out.push({ section, ...count(items.filter((r) => r.section === section)) });
+    return out;
+  },
+});
+
+dash.calc('pairs', {
+  inputs: ['items'],
+  title: 'Drone to vision pairs',
+  description: 'Each drone shot followed by the same view rebuilt as the vision: how many renders are ready, by chapter and overall.',
+  fn: (items) => {
+    const secs = ['Monte Café', 'São Tomé beaches', 'Palha Carga', 'Baía das Gatas'];
+    const out = [];
+    let R = 0, A = 0, T = 0;
+    for (const section of secs) {
+      let ready = 0, aligned = 0, total = 0;
+      for (const it of items.filter((r) => r.section === section)) {
+        const sh = (() => { try { const v = it.shots_json ?? it.shots; return Array.isArray(v) ? v : (typeof v === 'string' ? JSON.parse(v) : []); } catch (e) { return []; } })();
+        sh.forEach((s, i) => { const n = sh[i + 1]; if (s.kind === 'drone' && n && ['render', 'still', 'need'].includes(n.kind)) { total++; if (n.kind === 'render') ready++; if (n.kind === 'render' || n.kind === 'still') aligned++; } });
+      }
+      R += ready; A += aligned; T += total; out.push({ section, ready, aligned, total });
+    }
+    out.unshift({ section: 'All', ready: R, aligned: A, total: T });
+    return out;
+  },
+});
+
+dash.calc('now', {
+  inputs: ['items'],
+  title: 'Current step',
+  description: 'The first step marked In progress, or else the next step still to do, in the brief\'s order.',
+  fn: (items) => {
+    const sorted = [...items].sort((a, b) => Number(a.order) - Number(b.order));
+    const r = sorted.find((x) => x.status === 'In progress') || sorted.find((x) => x.status !== 'Done');
+    return r ? [{ id: r.id, title: r.title, section: r.section, ref: r.ref || '', status: r.status }]
+             : [{ id: '', title: 'Everything is done', section: 'Complete', ref: '', status: 'Done' }];
+  },
+});
+</script>
+
+<script>
+(function () {
+  const cls = (s) => (s === 'Done' ? 'done' : s === 'In progress' ? 'doing' : '');
+  const items = () => { const d = dash.data('items'); return d.status === 'ok' ? [...d.data].sort((a, b) => Number(a.order) - Number(b.order)) : null; };
+  const allRow = () => { const p = dash.data('progress'); return p.status === 'ok' && p.data ? p.data.find((r) => r.section === 'All') : null; };
+  const secs = (ref) => { const m = /(\d+):(\d+)\s*[–-]\s*(\d+):(\d+)/.exec(ref || ''); return m ? (m[3] * 60 + +m[4]) - (m[1] * 60 + +m[2]) : 0; };
+  const iconFor = (s) => { const i = document.createElement('span'); i.className = 'icon ' + cls(s); i.textContent = s === 'Done' ? '✓' : s === 'In progress' ? '•' : ''; return i; };
+
+  const planRow = () => { const rows = items() || []; const st = rows.filter((r) => r.section === 'Planning' && String(r.ref || '').startsWith('Step')); const d = st.filter((r) => r.status === 'Done').length; return { done: d, total: st.length, pct: st.length ? Math.round(100 * d / st.length) : 0 }; };
+  for (const [name, key] of [['pct', 'pct'], ['done', 'done'], ['total', 'total']]) {
+    dash.draw(name, (el) => { const r = planRow(); el.textContent = String(r[key]); });
+  }
+
+  dash.draw('ring', (el) => {
+    const pct = planRow().pct;
+    const R = 44, C = 2 * Math.PI * R;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', '0 0 104 104').attr('role', 'img').attr('aria-label', pct + '% of steps complete');
+    svg.append('circle').attr('cx', 52).attr('cy', 52).attr('r', R).attr('fill', 'none').style('stroke', 'var(--color-border-line)').attr('stroke-width', 10);
+    svg.append('circle').attr('cx', 52).attr('cy', 52).attr('r', R).attr('fill', 'none').style('stroke', 'var(--color-ok)').attr('stroke-width', 10)
+      .attr('stroke-linecap', 'round').attr('transform', 'rotate(-90 52 52)')
+      .attr('stroke-dasharray', `${(C * pct) / 100} ${C}`);
+  });
+
+  for (const [name, key] of [['nowtitle', 'title'], ['nowsection', 'section'], ['nowref', 'ref']]) {
+    dash.draw(name, (el) => { const n = dash.data('now'); el.textContent = n.status === 'ok' && n.data && n.data[0] ? (n.data[0][key] || '—') : '—'; });
+  }
+
+  dash.draw('strip', (el) => {
+    const rows = items();
+    el.replaceChildren();
+    if (!rows) { el.textContent = dash.data('items').status === 'error' ? 'The film plan could not load.' : '—'; return; }
+    const film = rows.filter((r) => ['Intro', 'Monte Café', 'São Tomé beaches', 'Palha Carga', 'Baía das Gatas'].includes(r.section));
+    const strip = document.createElement('div'); strip.className = 'strip';
+    const names = document.createElement('div'); names.className = 'stripnames';
+    const cap = document.createElement('div'); cap.className = 'stripcap muted'; cap.textContent = 'Tap or hover a block.';
+    const show = (r) => { cap.className = 'stripcap'; cap.textContent = `${r.ref} · ${r.section} · ${r.title} — ${r.status}`; };
+    for (const r of film) {
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'seg ' + cls(r.status); b.style.flexGrow = String(Math.max(secs(r.ref), 1));
+      b.setAttribute('aria-label', `${r.ref} ${r.title}: ${r.status}`);
+      b.addEventListener('mouseenter', () => show(r)); b.addEventListener('focus', () => show(r)); b.addEventListener('click', () => show(r));
+      strip.appendChild(b);
+    }
+    for (const [sec, label] of [['Intro', 'Intro'], ['Monte Café', 'Monte Café'], ['São Tomé beaches', 'São Tomé'], ['Palha Carga', 'Palha Carga'], ['Baía das Gatas', 'Baía das Gatas']]) {
+      const s = document.createElement('span'); s.textContent = label;
+      s.style.flexGrow = String(film.filter((r) => r.section === sec).reduce((a, r) => a + Math.max(secs(r.ref), 1), 0));
+      names.appendChild(s);
+    }
+    el.append(strip, names, cap);
+  });
+
+  dash.draw('dots', (el) => {
+    const rows = items(); el.replaceChildren();
+    if (!rows) return;
+    const its = rows.filter((r) => r.section === el.dataset.section);
+    const done = its.filter((r) => r.status === 'Done').length;
+    const t = document.createElement('span'); t.className = 'muted small'; t.style.marginRight = '6px'; t.textContent = `${done}/${its.length}`;
+    el.appendChild(t);
+    for (const r of its) { const d = document.createElement('span'); d.className = 'dot ' + cls(r.status); el.appendChild(d); }
+    const c = document.createElement('span'); c.className = 'chev'; c.textContent = '▶'; el.appendChild(c);
+  });
+
+  for (const [name, key] of [['pairready', 'ready'], ['pairaligned', 'aligned'], ['pairtotal', 'total']]) {
+    dash.draw(name, (el) => { const p = dash.data('pairs'); const r = p.status === 'ok' && p.data ? p.data.find((x) => x.section === 'All') : null; el.textContent = r ? String(r[key]) : '—'; });
+  }
+  dash.draw('pairbar', (el) => {
+    const p = dash.data('pairs'); el.replaceChildren();
+    if (p.status !== 'ok' || !p.data) return;
+    for (const r of p.data.filter((x) => x.section !== 'All')) {
+      for (let i = 0; i < r.total; i++) { const d = document.createElement('span'); if (i < r.ready) d.className = 'ok'; else if (i < r.aligned) d.style.background = 'var(--color-warn)'; d.title = r.section; el.appendChild(d); }
+    }
+  });
+
+  const shotsOf = (r) => { try { const v = r.shots_json ?? r.shots; return Array.isArray(v) ? v : (typeof v === 'string' ? JSON.parse(v) : []); } catch (e) { return []; } };
+  const VISIT = (() => { try { const k = 'alpha-v26-visit'; const s0 = JSON.parse(localStorage.getItem(k) || '{}'); const now = Date.now(); let prev = null; if (s0.last) prev = (now - s0.last > 30 * 60 * 1000) ? s0.last : (s0.prev ?? null); localStorage.setItem(k, JSON.stringify({ prev, last: now })); return { prev, first: !s0.last }; } catch (e) { return { prev: null, first: true, off: true }; } })();
+  const isNew = (r) => !!(VISIT.prev && r && r.ts && Date.parse(r.ts) > VISIT.prev);
+  const newTag = () => { const t = document.createElement('span'); t.className = 'newtag'; t.textContent = 'New'; return t; };
+  const fmt = (t) => { const m = Math.floor(t / 60); const s = t - m * 60; return String(m).padStart(2, '0') + ':' + (s < 10 ? '0' : '') + s.toFixed(1).replace(/\.0$/, ''); };
+  const stillLabel = (s) => s.review === 'approved' ? 'Still · approved' : 'Still · awaiting review';
+  const describe = (s) => s.kind === 'need' ? 'the drone view; its matched render is still being made' : s.kind === 'drone' ? 'drone footage of the site today' : s.kind === 'render' ? 'the vision, animated, same angle as the drone' : s.kind === 'still' ? 'matched still, same angle as the drone; ' + (s.review === 'approved' ? 'approved, animation next' : 'awaiting review before animation') : '';
+  const makeViewer = () => {
+    const dlg = document.createElement('dialog'); dlg.className = 'lb';
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Close');
+    x.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    const di = document.createElement('img'); di.alt = '';
+    const cmp = document.createElement('div'); cmp.className = 'cmp';
+    const a1 = document.createElement('img'); a1.alt = 'Drone, today';
+    const a2 = document.createElement('img'); a2.className = 'top'; a2.alt = 'Vision';
+    const ln = document.createElement('div'); ln.className = 'line';
+    const l1 = document.createElement('span'); l1.className = 'lab'; l1.style.left = '10px'; l1.textContent = 'Today';
+    const l2 = document.createElement('span'); l2.className = 'lab'; l2.style.right = '10px'; l2.textContent = 'Vision';
+    const rg = document.createElement('input'); rg.type = 'range'; rg.min = '0'; rg.max = '100'; rg.value = '50'; rg.setAttribute('aria-label', 'Compare today and the vision');
+    rg.addEventListener('input', () => { a2.style.clipPath = `inset(0 0 0 ${rg.value}%)`; ln.style.left = rg.value + '%'; });
+    cmp.append(a1, a2, ln, l1, l2, rg);
+    const dc = document.createElement('div'); dc.className = 'lbcap';
+    const hint = document.createElement('div'); hint.className = 'hint';
+    dlg.append(x, di, cmp, dc, hint);
+    return {
+      el: dlg,
+      single: (s) => { di.hidden = false; cmp.hidden = true; di.src = s.img; dc.textContent = `${s.label} · ${fmt(Number(s.at) || 0)} · ${describe(s)}`; hint.textContent = ''; dlg.showModal(); },
+      pair: (d, v) => { di.hidden = true; cmp.hidden = false; a1.src = d.img; a2.src = v.img; rg.value = '50'; a2.style.clipPath = 'inset(0 0 0 50%)'; ln.style.left = '50%'; dc.textContent = `${d.label} → ${v.label} · ${fmt(Number(d.at) || 0)}`; hint.textContent = v.kind === 'need' ? 'Matched render still to make: the right side shows the drone view greyed.' : 'Drag across the picture to compare the site today with the vision.'; dlg.showModal(); },
+    };
+  };
+
+  const shotStrip = (r) => {
+    const wrap = document.createElement('div'); wrap.className = 'shots';
+    const sh = shotsOf(r);
+    const V = makeViewer();
+    sh.forEach((s, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'shot' + (s.kind === 'need' ? ' need' : '');
+      const ph = document.createElement('div'); ph.className = 'ph';
+      const im = document.createElement('img'); im.src = s.img; im.alt = s.label || ''; im.loading = 'lazy'; ph.appendChild(im);
+      if (s.kind === 'drone' || s.kind === 'render' || s.kind === 'still') { const t = document.createElement('span'); t.className = 'tag' + (s.kind === 'render' ? ' r' : s.kind === 'still' ? ' s' : ''); t.textContent = s.kind === 'drone' ? 'Drone · today' : s.kind === 'still' ? stillLabel(s) : 'Vision · animated'; ph.appendChild(t); }
+      if (s.kind === 'need') { const o = document.createElement('div'); o.className = 'over'; o.textContent = 'Render in progress · same angle'; ph.appendChild(o); }
+      const c = document.createElement('div'); c.className = 'cap'; c.textContent = s.label || '';
+      const tm = document.createElement('div'); tm.className = 'tim'; tm.textContent = `${fmt(Number(s.at) || 0)} · ${Number(s.dur).toFixed(1)}s`;
+      b.append(ph, c, tm);
+      const prev = sh[i - 1], next = sh[i + 1];
+      const isV = ['render', 'still', 'need'].includes(s.kind) && prev && prev.kind === 'drone';
+      const isD = s.kind === 'drone' && next && ['render', 'still', 'need'].includes(next.kind);
+      b.addEventListener('click', () => { if (isV) V.pair(prev, s); else if (isD) V.pair(s, next); else V.single(s); });
+      wrap.appendChild(b);
+      if (isD) { const a = document.createElement('span'); a.className = 'arrow'; a.textContent = '→'; wrap.appendChild(a); }
+    });
+    wrap.appendChild(V.el);
+    return wrap;
+  };
+
+  const FILMSEC = ['Monte Café', 'São Tomé beaches', 'Palha Carga', 'Baía das Gatas'];
+  const allPairs = () => { const rows = items() || []; const out = []; for (const r of rows.filter((x) => FILMSEC.includes(x.section))) { const sh = shotsOf(r); sh.forEach((s, i) => { const n = sh[i + 1]; if (s.kind === 'drone' && n && ['render', 'still', 'need'].includes(n.kind)) out.push({ r, d: s, v: n }); }); } return out; };
+
+  dash.draw('stillsgrid', (el) => {
+    el.replaceChildren(); if (!items()) return;
+    const ps = allPairs(); const V = makeViewer();
+    for (const sec of FILMSEC) {
+      const mine = ps.filter((p) => p.r.section === sec); if (!mine.length) continue;
+      const ok = mine.filter((p) => p.v.kind !== 'need').length;
+      const h = document.createElement('div'); h.className = 'sgh'; h.textContent = sec === 'São Tomé beaches' ? 'São Tomé' : sec;
+      const c = document.createElement('span'); c.className = 'st'; c.textContent = `${ok} of ${mine.length} stills`; h.appendChild(c);
+      const g = document.createElement('div'); g.className = 'sgrid';
+      for (const p of mine) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'scard';
+        const two = document.createElement('div'); two.className = 'two';
+        for (const s of [p.d, p.v]) { const w = document.createElement('div'); if (s.kind === 'need') w.className = 'need'; const im = document.createElement('img'); im.src = s.img; im.alt = s.label || ''; im.loading = 'lazy'; w.appendChild(im); two.appendChild(w); }
+        const m = document.createElement('div'); m.className = 'meta';
+        const t = document.createElement('b'); t.textContent = p.d.label || '';
+        const st = document.createElement('span');
+        if (p.v.kind === 'render') { st.className = 'st ok'; st.textContent = 'Animated'; }
+        else if (p.v.kind === 'still') { st.className = 'st ' + (p.v.review === 'approved' ? 'ok' : 'rv'); st.textContent = p.v.review === 'approved' ? 'Approved' : 'Awaiting review'; }
+        else { st.className = 'st mk'; st.textContent = 'Still to make'; }
+        m.append(t, st);
+        const sm = document.createElement('small'); sm.textContent = `${fmt(Number(p.d.at) || 0)} · ${p.r.title || ''}`;
+        b.append(two, m, sm); if (isNew(p.r)) b.appendChild(newTag());
+        b.addEventListener('click', () => V.pair(p.d, p.v));
+        g.appendChild(b);
+      }
+      el.append(h, g);
+    }
+    el.appendChild(V.el);
+  });
+
+  dash.draw('live', (el) => {
+    el.replaceChildren(); const rows = items(); if (!rows) return;
+    const st = rows.filter((r) => r.section === 'Planning' && String(r.ref || '').startsWith('Step'));
+    const inprog = st.find((r) => r.status === 'In progress'); const now = inprog || st.find((r) => r.status !== 'Done');
+    const d = st.filter((r) => r.status === 'Done').length;
+    const lab = document.getElementById('livelabel'); if (lab) { lab.replaceChildren(); const pu = document.createElement('span'); pu.className = 'pulse'; lab.append(pu, inprog ? 'Live · working on now' : 'Next step · starting soon'); }
+    const t = document.createElement('div'); t.className = 'lt'; t.textContent = now ? now.title : 'Every step is done';
+    const n = document.createElement('p'); n.className = 'ln'; n.textContent = now ? [now.ref, now.note].filter(Boolean).join(' · ') : '';
+    const lp = document.createElement('div'); lp.className = 'lp'; const f = document.createElement('span'); f.style.width = (st.length ? 100 * d / st.length : 0) + '%'; lp.appendChild(f);
+    const ls = document.createElement('div'); ls.className = 'lsub'; ls.textContent = `${d} of ${st.length} steps done`;
+    el.append(t, n, lp, ls);
+    const nxt = st.filter((r) => r.status !== 'Done' && r !== now)[0];
+    if (nxt) { const nx = document.createElement('div'); nx.className = 'nx'; nx.textContent = 'Up next: '; const b2 = document.createElement('b'); b2.textContent = nxt.title; nx.appendChild(b2); el.appendChild(nx); }
+  });
+
+  dash.draw('justmade', (el) => {
+    el.replaceChildren(); if (!items()) return;
+    const ps = allPairs().filter((p) => p.v.kind === 'still').slice(-4).reverse(); const V = makeViewer();
+    if (!ps.length) { const p = document.createElement('p'); p.className = 'muted small'; p.textContent = 'New stills appear here as they are made.'; el.appendChild(p); return; }
+    for (const p of ps) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'jmc';
+      const two = document.createElement('div'); two.className = 'two';
+      for (const s of [p.d, p.v]) { const im = document.createElement('img'); im.src = s.img; im.alt = s.label || ''; im.loading = 'lazy'; two.appendChild(im); }
+      const sm = document.createElement('small'); sm.textContent = `${p.r.section === 'São Tomé beaches' ? 'São Tomé' : p.r.section} · ${p.d.label}`;
+      b.append(two, sm); if (isNew(p.r)) b.appendChild(newTag()); b.addEventListener('click', () => V.pair(p.d, p.v)); el.appendChild(b);
+    }
+    el.appendChild(V.el);
+  });
+
+  dash.draw('activity', (el) => {
+    el.replaceChildren(); const rows = items(); if (!rows) return;
+    const acts = rows.filter((r) => r.section === 'Activity').sort((a, b) => Number(b.order) - Number(a.order));
+    for (const r of acts) { const li = document.createElement('li'); if (r.status === 'In progress') li.className = 'p'; const i = document.createElement('i'); const d = document.createElement('div'); d.textContent = r.title || ''; if (isNew(r)) d.appendChild(newTag()); const sm = document.createElement('small'); sm.textContent = r.ref || ''; d.appendChild(sm); li.append(i, d); el.appendChild(li); }
+  });
+
+  dash.draw('music', (el) => {
+    el.replaceChildren(); const rows = items(); if (!rows) return;
+    const mus = rows.filter((r) => r.section === 'Music').sort((a, b) => Number(a.order) - Number(b.order));
+    for (const m of mus) {
+      const sh = rows.filter((r) => r.section === m.chapter).flatMap((r) => shotsOf(r));
+      const ok = sh.filter((x) => ['shot', 'title', 'drone', 'render'].includes(x.kind)).length;
+      const card = document.createElement('div'); card.className = 'card mcard';
+      const left = document.createElement('div');
+      const t = document.createElement('div'); t.className = 'mt'; t.textContent = m.chapter === 'Intro' ? 'Introduction' : m.chapter === 'São Tomé beaches' ? 'São Tomé' : m.chapter;
+      const tm = document.createElement('div'); tm.className = 'mtime'; tm.textContent = m.ref || '';
+      const st = document.createElement('p'); st.className = 'mstyle'; st.textContent = '♪ ' + (m.title || '');
+      const nt = document.createElement('p'); nt.className = 'mnote'; nt.textContent = m.note || '';
+      left.append(t, tm, st, nt);
+      const right = document.createElement('div'); right.className = 'stages';
+      const stage = (n, cls, title, sub, media, kind) => { const d = document.createElement('div'); d.className = 'stage ' + cls; const i = document.createElement('span'); i.className = 'n'; i.textContent = cls === 'ok' ? '✓' : String(n); const b = document.createElement('div'); const bb = document.createElement('b'); bb.textContent = title; const sm = document.createElement('small'); sm.textContent = sub; b.append(bb, sm); const pill = document.createElement('span'); pill.className = 'st ' + (cls === 'ok' ? 'ok' : cls === 'go' ? 'rv' : 'mk'); pill.textContent = cls === 'ok' ? 'Ready' : cls === 'go' ? 'In progress' : 'To come'; d.append(i, b, pill);
+        if (media) { const md = document.createElement(kind); md.controls = true; md.preload = 'metadata'; md.src = media; d.appendChild(md); } else if (kind) { const sl = document.createElement('div'); sl.className = 'slot'; sl.textContent = kind === 'audio' ? 'The track plays here once it is made' : 'The chapter film plays here once it is cut'; d.appendChild(sl); }
+        return d; };
+      const shotsCls = ok === sh.length ? 'ok' : 'go';
+      right.append(
+        stage(1, shotsCls, 'Shots', `${ok} of ${sh.length} shots in final form`, '', ''),
+        stage(2, m.audio ? 'ok' : (m.status === 'In progress' ? 'go' : ''), 'Music', m.audio ? 'Original track, laid whole' : 'Original track in this style', m.audio || '', 'audio'),
+        stage(3, m.video ? 'ok' : '', 'Chapter film', m.video ? 'Cut with its music' : 'Cut with its music, plays on its own', m.video || '', 'video'));
+      card.append(left, right); el.appendChild(card);
+    }
+  });
+
+  dash.draw('finalfilm', (el) => {
+    el.replaceChildren(); const rows = items(); if (!rows) return;
+    const mus = rows.filter((r) => r.section === 'Music'); const done = mus.filter((m) => m.video).length;
+    const h = document.createElement('div'); h.className = 'mt'; h.style.fontFamily = 'var(--font-anthropic-serif)'; h.style.fontSize = '22px'; h.textContent = 'The full film, v26 · 2:09';
+    const p = document.createElement('p'); p.className = 'mnote'; p.style.margin = '6px 0 12px'; p.textContent = `${done} of ${mus.length} chapter films ready. The four chapters and the opening are joined here once each plays well on its own.`;
+    const sl = document.createElement('div'); sl.className = 'slot'; sl.textContent = 'The full v26 plays here once the chapters are joined';
+    el.append(h, p, sl);
+  });
+
+  dash.draw('stamp', (el) => {
+    el.replaceChildren(); const rows = items(); if (!rows) return;
+    const meta = rows.find((r) => r.section === 'Meta');
+    if (meta && meta.ts) { const u = document.createElement('span'); u.className = 'upd'; const d = new Date(meta.ts); u.textContent = 'Updated ' + d.toLocaleString([], { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); el.appendChild(u); }
+    const w = document.createElement('span');
+    if (VISIT.prev) { const n = rows.filter((r) => r.section !== 'Meta' && isNew(r)).length; w.className = n ? 'nw' : ''; w.textContent = n ? `${n} update${n === 1 ? '' : 's'} since your last visit, tagged New` : 'Nothing new since your last visit'; }
+    else if (!VISIT.off) { w.textContent = 'From your next visit, anything new is tagged New'; }
+    el.appendChild(w);
+  });
+
+  dash.draw('cut', (el) => {
+    el.replaceChildren(); const rows = items(); if (!rows) return;
+    const c = rows.find((r) => r.section === 'Cut'); if (!c) { el.hidden = true; return; } el.hidden = false;
+    let v;
+    if (c.video) { v = document.createElement('video'); v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.src = c.video; if (c.poster) v.poster = c.poster; }
+    else { v = document.createElement('div'); v.className = 'soon'; if (c.poster) { const bi = document.createElement('img'); bi.src = c.poster; bi.alt = ''; v.appendChild(bi); } const ov = document.createElement('div'); ov.className = 'sov'; const pb = document.createElement('span'); pb.className = 'pbtn'; pb.textContent = '▶'; const st = document.createElement('b'); st.textContent = 'Coming soon'; const sm = document.createElement('small'); sm.textContent = c.soon || ''; ov.append(pb, st, sm); v.appendChild(ov); }
+    const r = document.createElement('div');
+    const l = document.createElement('p'); l.className = 'now-label'; l.style.color = 'var(--color-fg-muted)'; l.textContent = c.label || 'Watch the latest cut'; if (isNew(c)) l.appendChild(newTag());
+    const t = document.createElement('div'); t.className = 'ct'; t.textContent = c.title || '';
+    const n = document.createElement('p'); n.className = 'cn'; n.textContent = c.note || '';
+    const m = document.createElement('div'); m.className = 'cm'; m.textContent = c.ref || '';
+    r.append(l, t, n, m);
+    if (c.preview) { const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'pv'; pb.textContent = '▶ ' + (c.preview_label || 'Watch what is ready');
+      pb.addEventListener('click', () => { const pv = document.createElement('video'); pv.controls = true; pv.playsInline = true; pv.src = c.preview; pv.autoplay = true; v.replaceWith(pv); v = pv; pb.remove(); }); r.appendChild(pb); }
+    el.append(v, r);
+  });
+
+  dash.draw('chapfilm', (el) => {
+    el.replaceChildren(); const rows = items(); if (!rows) return;
+    const m = rows.find((r) => r.section === 'Music' && r.chapter === el.dataset.section); if (!m || !m.video) return;
+    const v = document.createElement('video'); v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.src = m.video; if (m.poster) v.poster = m.poster;
+    const t = document.createElement('div'); const b = document.createElement('b'); b.textContent = 'Chapter film ready'; if (isNew(m)) b.appendChild(newTag());
+    const sm = document.createElement('small'); sm.textContent = m.film_note || 'Plays on its own. Joined into the full v26 at the end.';
+    t.append(b, sm); el.append(v, t);
+  });
+
+  dash.draw('changes', (el) => {
+    el.replaceChildren(); const rows = items(); if (!rows) return;
+    const c = rows.find((r) => r.section === 'Changes' && r.chapter === el.dataset.section); if (!c) return;
+    const box = document.createElement('div'); box.className = 'box';
+    const h = document.createElement('b'); h.textContent = c.title || 'What changes from v25'; box.appendChild(h);
+    const ul = document.createElement('ul'); for (const line of String(c.note || '').split('\n').filter(Boolean)) { const li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }
+    box.appendChild(ul); el.appendChild(box);
+  });
+
+  dash.draw('summary', (el) => {
+    el.replaceChildren(); const rows = items(); if (!rows) return;
+    const st = rows.filter((r) => r.section === 'Planning' && String(r.ref || '').startsWith('Step'));
+    const d = st.filter((r) => r.status === 'Done').length;
+    const now = st.find((r) => r.status === 'In progress') || st.find((r) => r.status !== 'Done');
+    const ps = allPairs(); const al = ps.filter((p) => p.v.kind !== 'need').length; const an = ps.filter((p) => p.v.kind === 'render').length;
+    const bits = [[`${d} of ${st.length} steps done`, ''], [`${al} of ${ps.length} drone pairs have their still`, ''], [`${an} animated`, ''], [now ? `${st.some((r) => r.status === 'In progress') ? 'Now' : 'Next'}: ${now.title}` : 'All steps done', 'now']];
+    for (const [t, c] of bits) { const sp = document.createElement('span'); if (c) sp.className = c; sp.textContent = t; el.appendChild(sp); }
+  });
+
+  const pairList = (el, want) => {
+    const rows = items(); el.replaceChildren(); if (!rows) return;
+    let n = 0;
+    for (const r of rows.filter((x) => ['Monte Café', 'São Tomé beaches', 'Palha Carga', 'Baía das Gatas'].includes(x.section))) {
+      const sh = shotsOf(r); const picked = [];
+      sh.forEach((s, i) => { const nx = sh[i + 1]; if (s.kind === 'drone' && nx && nx.kind === want) picked.push(s, nx); });
+      if (!picked.length) continue;
+      n++;
+      const row = document.createElement('div'); row.className = 'qrow';
+      const h = document.createElement('div'); h.className = 'qhead'; h.textContent = `${r.section} · ${r.title || ''}`;
+      row.append(h, shotStrip({ shots_json: JSON.stringify(picked) }));
+      el.appendChild(row);
+    }
+    if (!n) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = want === 'still' ? 'Nothing waiting for animation right now.' : 'Every drone angle has its matched render.'; el.appendChild(p); }
+  };
+  dash.draw('queue', (el) => pairList(el, 'still'));
+  dash.draw('todo', (el) => pairList(el, 'need'));
+
+  dash.draw('steps', (el) => {
+    const rows = items(); el.replaceChildren();
+    if (!rows) return;
+    for (const r of rows.filter((x) => x.section === el.dataset.section)) {
+      const li = document.createElement('li'); li.className = 'step';
+      const t = document.createElement('span'); t.className = 'stime'; const shs = shotsOf(r); t.textContent = shs.length ? `${fmt(+shs[0].at || 0)}–${fmt((+shs[shs.length - 1].at || 0) + (+shs[shs.length - 1].dur || 0))}` : (r.ref || '');
+      const body = document.createElement('div');
+      const a = document.createElement('p'); a.className = 'stitle'; a.textContent = r.title || ''; if (isNew(r)) a.appendChild(newTag());
+      const n = document.createElement('p'); n.className = 'snote'; n.textContent = r.note || '';
+      body.append(a, n);
+      if (shotsOf(r).length) body.appendChild(shotStrip(r));
+      li.append(iconFor(r.status), t, body);
+      el.appendChild(li);
+    }
+  });
+
+  const tickList = (el, rows) => {
+    for (const r of rows) {
+      const li = document.createElement('li');
+      const body = document.createElement('div');
+      const a = document.createElement('div'); a.textContent = r.title || '';
+      const n = document.createElement('div'); n.className = 'muted small'; n.textContent = r.ref || '';
+      body.append(a, n); li.append(iconFor(r.status), body); el.appendChild(li);
+    }
+  };
+
+  dash.draw('checklist', (el) => {
+    const rows = items(); el.replaceChildren();
+    if (!rows) return;
+    const ck = rows.filter((r) => r.section === 'Acceptance checklist');
+    for (const [g, label] of [['Structure', 'Structure and editing'], ['Architecture', 'Architecture and lifestyle'], ['Quality', 'Production quality']]) {
+      const h = document.createElement('p'); h.className = 'grouphead'; h.textContent = label; el.appendChild(h);
+      const ul = document.createElement('ul'); ul.className = 'ticks';
+      tickList(ul, ck.filter((r) => (r.ref || '').includes(g)).map((r) => ({ ...r, ref: '' })));
+      el.appendChild(ul);
+    }
+  });
+
+  dash.draw('feedback', (el) => { const rows = items(); el.replaceChildren(); if (rows) tickList(el, rows.filter((r) => r.section === 'Past feedback')); });
+  dash.draw('plan', (el) => {
+    const rows = items(); el.replaceChildren(); if (!rows) return;
+    for (const r of rows.filter((x) => x.section === 'Planning' && String(x.ref || '').startsWith('Step'))) {
+      const li = document.createElement('li');
+      const body = document.createElement('div');
+      const a = document.createElement('div'); a.textContent = `${r.ref} · ${r.title || ''}`; if (isNew(r)) a.appendChild(newTag());
+      if (r.status === 'In progress') a.style.fontWeight = '600';
+      const n = document.createElement('div'); n.className = 'muted small'; n.textContent = [r.status === 'In progress' ? 'Now' : r.status, r.note].filter(Boolean).join(' · ');
+      body.append(a, n); li.append(iconFor(r.status), body); el.appendChild(li);
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const show = (name) => {
+    document.querySelectorAll('.fv [data-panel]').forEach((p) => { p.hidden = p.id !== name; });
+    document.querySelectorAll('.fv .tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+    dash.setLink(name);
+  };
+  window.fvShow = show;
+  document.querySelectorAll('.fv .tab').forEach((t) => t.addEventListener('click', () => show(t.dataset.tab)));
+  const h = (location.hash || '').slice(1);
+  if (['overview', 'chapters', 'stills', 'queue', 'music', 'checks'].includes(h)) show(h);
+})();
+</script>
+
+<script>
+(function () {
+  const ids = { 'Intro': 'ch-intro', 'Monte Café': 'ch-monte', 'São Tomé beaches': 'ch-saotome', 'Palha Carga': 'ch-carga', 'Baía das Gatas': 'ch-gatas' };
+  dash.draw('tiles', (el) => {
+    const p = dash.data('progress');
+    el.replaceChildren();
+    if (p.status !== 'ok' || !p.data) return;
+    for (const sec of ['Intro', 'Monte Café', 'São Tomé beaches', 'Palha Carga', 'Baía das Gatas']) {
+      const r = p.data.find((x) => x.section === sec); if (!r) continue;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tile';
+      const shsT = (dash.data('items').data || []).filter((x) => x.section === sec).flatMap((x) => { try { return JSON.parse(x.shots_json || '[]'); } catch (e) { return []; } });
+      const pic = shsT.find((x) => x.kind === 'still') || shsT.find((x) => x.kind === 'render') || shsT.find((x) => x.kind === 'shot') || shsT[0];
+      const tw = document.createElement('div'); tw.className = 'timg'; if (pic) { const ti = document.createElement('img'); ti.src = pic.img; ti.alt = ''; ti.loading = 'lazy'; tw.appendChild(ti); } b.appendChild(tw);
+      const n = document.createElement('span'); n.className = 'tn'; n.textContent = sec === 'São Tomé beaches' ? 'São Tomé' : sec === 'Intro' ? 'Introduction' : sec;
+      const c = document.createElement('span'); c.className = 'tc';
+      const rowsS = (dash.data('items').data || []).filter((x) => x.section === sec).flatMap((x) => { try { return JSON.parse(x.shots_json || '[]'); } catch (e) { return []; } }); const okS = rowsS.filter((x) => ['shot', 'title', 'drone', 'render'].includes(x.kind)).length; const pS = rowsS.length ? Math.round(100 * okS / rowsS.length) : 0;
+      const filmOk = (dash.data('items').data || []).some((x) => x.section === 'Music' && x.chapter === sec && x.video);
+      c.textContent = filmOk ? 'Chapter film ready' : okS === rowsS.length ? 'All shots ready' : `${okS} of ${rowsS.length} shots ready`;
+      const bar = document.createElement('span'); bar.className = 'tbar';
+      const f = document.createElement('span'); f.style.width = pS + '%'; bar.appendChild(f);
+      b.append(n, c, bar);
+      try { const vs = JSON.parse(localStorage.getItem('alpha-v26-visit') || '{}'); if (vs.prev && (dash.data('items').data || []).some((x) => x.section === sec && x.ts && Date.parse(x.ts) > vs.prev)) { const nt = document.createElement('span'); nt.className = 'newtag'; nt.textContent = 'New'; b.appendChild(nt); } } catch (e) {}
+      b.addEventListener('click', () => {
+        window.fvShow && window.fvShow('chapters');
+        document.querySelectorAll('.fv details.chap').forEach((d) => { d.open = d.id === ids[sec]; });
+        const d = document.getElementById(ids[sec]); if (d) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+      el.appendChild(b);
+    }
+  });
+})();
+</script>
+
+<script>
+document.querySelectorAll('[data-draw]').forEach(el=>{const f=dash.draws[el.dataset.draw];if(f)try{f(el)}catch(e){console.error(e)}});
+</script>
+</div></body></html>
