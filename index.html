@@ -679,7 +679,7 @@ dash.calc('now', {
   dash.draw('finalfilm', (el) => {
     el.replaceChildren(); const rows = items(); if (!rows) return;
     const mus = rows.filter((r) => r.section === 'Music'); const done = mus.filter((m) => m.video).length;
-    const h = document.createElement('div'); h.className = 'mt'; h.style.fontFamily = 'var(--font-anthropic-serif)'; h.style.fontSize = '22px'; h.textContent = 'The full film, v26 · 3:15';
+    const h = document.createElement('div'); h.className = 'mt'; h.style.fontFamily = 'var(--font-anthropic-serif)'; h.style.fontSize = '22px'; h.textContent = 'The full film, v26 · 3:39';
     const p = document.createElement('p'); p.className = 'mnote'; p.style.margin = '6px 0 12px'; p.textContent = `${done} of ${mus.length} chapter films ready. The four chapters and the opening are joined here once each plays well on its own.`;
     const sl = document.createElement('div'); sl.className = 'slot'; sl.textContent = 'The full v26 plays here once the chapters are joined';
     el.append(h, p, sl);
